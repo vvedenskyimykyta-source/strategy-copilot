@@ -1,6 +1,6 @@
 # Stress tests
 
-Run on every candidate strategy and on the user's current strategy in audits. Record pass/fail with a one-line reason. A strategy that fails the first four is not ready.
+Run on every candidate strategy and on the user's current strategy in audits. Record pass/fail with a one-line reason. A strategy that fails any of the first five is not ready. Use the names as they are here: subjectivity is about words, opposites is about choice, do not mix them.
 
 ## Core tests (gate G3)
 

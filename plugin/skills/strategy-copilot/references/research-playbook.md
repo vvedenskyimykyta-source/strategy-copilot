@@ -20,12 +20,12 @@ You do the research with whatever tools exist (web search, page fetch, browser, 
 - Competitor seed list (user's + your search)
 - Where the target customer talks (communities, review sites)
 - What evidence each G1 item needs
-- Time box: Quick ≈ 10-15 searches; Full ≈ 25-50 searches/fetches
+- Time box: Quick ≈ 10-15 searches; Full ≈ 25-50 searches/fetches. These are minimums, also when the user is away and said "make assumptions"
 
 Run independent searches in parallel.
 
 ## 2. Cluster map method
-1. Find 8-15 players: direct competitors, adjacent tools, big platforms with a "good enough" feature, notable new AI-native entrants.
+1. Find 8-15 players (Quick: at least 5): direct competitors, adjacent tools, big platforms with a "good enough" feature, notable new AI-native entrants.
 2. For each, capture from their homepage/app-store page/pricing: hero headline, subheadline, top 3 claims, target customer, pricing model and entry price, proof used.
 3. Tag claims into themes (e.g. "save time", "AI-powered", "all-in-one", "easy", "personalised", "affordable").
 4. Count frequency. Themes claimed by ≥40% of players = **the cluster**. Note what nobody claims.

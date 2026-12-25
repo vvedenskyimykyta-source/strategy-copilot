@@ -1,6 +1,6 @@
 # Strategy one-pager - template
 
-Rules: about one page (≈350-550 words for the main body). Prose for Background and Argument - no bullets there. Plain words, no superlatives, no "AI-powered". Written for a smart reader with zero context. After writing, run the outsider test (`references/tests.md` #18).
+Rules: about one page (≈350-550 words for the main body). Prose for Background and Argument - no bullets there. Plain words, no superlatives, no "AI-powered". No fact you did not verify: write "we believe" or leave it out. Written for a smart reader with zero context. After writing, run the outsider test (`references/tests.md` #18).
 
 ---
 
@@ -29,6 +29,7 @@ Rules: about one page (≈350-550 words for the main body). Prose for Background
 
 ### Appendix (separate from the one page)
 - **Diagnosis & crux:** [from diagnosis phase]
+- **Closest alternatives checked:** [names with links, and why "the only" still holds. If not checked, say so]
 - **Tests:** [core test results table]
 - **What would have to be true:** [2-4 conditions, riskiest marked, how we will test it]
 - **Defensibility:** [current power / power to grow into]

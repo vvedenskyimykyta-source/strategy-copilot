@@ -33,7 +33,31 @@ Decide from what the user said; ask one short question only if it is genuinely u
 
 Also pick depth:
 - **Full** (default): complete research + all gates + all deliverables.
-- **Quick** (user says "quickly", "rough", "first pass"): light research (top 5 competitors, one evidence pass), 2-3 options, one-pager draft. Mark it clearly as a first pass.
+- **Quick** (user says "quickly", "rough", "first pass"): less of everything, but nothing is skipped. At least 10 searches, 5 named competitors, 2-3 options, a one-pager draft. Mark it clearly as a first pass.
+
+## The minimum (Quick included, and also when nobody is there to answer)
+
+"Make assumptions" and "go to the end" replace the user's answers. They never replace the research. A quick strategy without research is the generic advice this skill exists to prevent.
+
+**Before you write a single line of the answer, open these files:** the workflow of your branch, `references/core-smith.md`, `references/research-playbook.md`, `references/diagnosis.md`, `references/options-generation.md`, `references/tests.md`. This file is only the map. The method is in them.
+
+**Then search, for real, with the tools you have.** Quick is at least 10 searches or page reads, Full is 25 or more. Not done until you have:
+- 5 competitors or close substitutes by name, each with a link and what it promises. For a local business, look in the local language too.
+- What customers do today instead, and at least 3 pieces of customer voice (reviews, forums, comments) with links. If you looked and there is nothing, say where you looked.
+- 1 search that tries to **kill** each option: does somebody already do exactly this? Name the closest one you found.
+
+**If you have no search tool or it fails,** the first line of the answer says: "I could not research the market, so this is a guess". Then no sentence may claim "the only", write "we would be the only, if nobody else does it, not checked".
+
+**The answer must show, in this order.** Check the list before you send:
+1. Assumptions, and what you searched (how many searches, what you could not find).
+2. Research brief: competitors with links, what they all promise, what people do instead, customer voice. Every claim tagged.
+3. Reposition only: a short audit of the current strategy. Says / does / bought, and what to keep and kill. If you have no access to the company, audit what the user told you and say so.
+4. Diagnosis with the crux.
+5. Options as a table. Every option has a real sacrifice, which means **who you lose** and what you stop doing. "Needs money", "is risky" and "smaller market" are costs, not sacrifices. An option without a sacrifice is not an option, replace it.
+6. The 5 core tests for **every** option, by their names: subjectivity, opposites, how cascade, forced change, sacrifice. Show the how cascade for the option you recommend: how, how, how, until you hit a thing somebody does with their hands.
+7. Reposition only: revenue at risk. How many of the current customers could leave, what that costs, and how to try the change on a few of them first. No numbers from the user? Give the formula and ask for them.
+8. The one-pager.
+9. The riskiest assumption, the cheapest test for it and the result that would make you stop.
 
 ## How a session runs
 
@@ -58,12 +82,14 @@ Gates exist because the most common failure is jumping to a clever slogan before
 
 - **G1 Evidence:** you have a cluster map of what competitors claim, a list of competitive alternatives (including non-software ones: spreadsheets, agencies, ChatGPT, doing nothing), and voice-of-customer evidence with sources.
 - **G2 Diagnosis agreed:** the user agrees with the one-paragraph diagnosis and the named crux.
-- **G3 Tests passed:** the chosen option passes the subjectivity test, the opposites game, the how-cascade, and the forced-change test, and has an explicit sacrifice.
+- **G3 Tests passed:** the chosen option passes all 5 core tests: subjectivity (cross out the subjective words, something is left), opposites (a sane competitor could choose the reverse), how cascade (it ends in a concrete mechanism), forced change (an outsider sees it in 6-12 months), sacrifice (you can name who leaves).
 - **G4 Outsider test:** the one-pager makes sense to someone with zero context (simulate a skeptical outsider reading it; list the questions they would ask; fix the doc until there are none of the "what does that mean?" kind).
 
 ## Evidence discipline
 
 - Tag claims in research and audit: **[verified]** (source link), **[inferred]** (your reasoning from evidence), **[assumption]** (needs validation). Never present an assumption as a finding.
+- **An assumption stays an assumption on the one-pager.** If the page needs a fact you did not verify, write "we believe" or "to check", and put it in the appendix with a test. Before you send, read every sentence of the page and ask "how do I know this?".
+- "The only" is a claim about the whole market. Next to it, in the appendix, name the closest alternatives you checked and why they are not the same.
 - Do not invent numbers, quotes, customer opinions or market sizes. If data is missing, say so and turn it into a validation task.
 - Keep a source list; put it at the end of the research brief.
 - Paraphrase sources; do not paste long passages.
@@ -82,7 +108,7 @@ Gates exist because the most common failure is jumping to a clever slogan before
 3. **Strategy one-pager** (`templates/strategy-one-pager.md`) - the main artifact
 4. **Execution plan** (`templates/execution-plan.md`)
 
-If the environment offers a document artifact type (e.g. a Docs artifact), publish the one-pager and brief there; otherwise write Markdown files. Keep the one-pager to roughly one page - cut words, not meaning.
+If the user asked for the answer in chat or for no files, everything goes in chat. Otherwise, if the environment offers a document artifact type (e.g. a Docs artifact), publish the one-pager and brief there; or write Markdown files. Keep the one-pager to roughly one page - cut words, not meaning.
 
 ## Handoffs (do not do these yourself in depth)
 
