@@ -12,12 +12,18 @@ const EMPTY = [
   'solution', 'solutions', 'synergy', 'synergies', 'value-added', 'added value', 'strategic', 'results-driven', 'impactful', 'meaningful', 'sustainable', 'dynamic',
   'empower', 'empowers', 'empowering', 'elevate', 'elevates', 'unlock', 'unlocks', 'unlocking', 'transform', 'transforms', 'transforming', 'revolutionize', 'revolutionizes', 'supercharge', 'delight', 'delights', 'streamline', 'streamlines', 'optimize', 'optimizes', 'leverage', 'leverages', 'leveraging', 'maximize', 'boost', 'boosts',
   'really', 'very', 'truly', 'highly',
+  'full potential', 'your vision to life', 'your ideas to life', 'next level', 'peace of mind', 'on time and on budget', 'one-stop shop', 'happy customers', 'happy clients', 'your success is our success',
 ];
 
 // Real words, but they do not tell this company from the next one.
 const PLAIN = new Set(('a an the and or but of for to in on at by with from as is are was be been it its this that these those we our us you your they their i my who which what when so not no can will do does have has more all every any each new also than into through ' +
   'company companies business businesses brand brands provider providers provide provides offer offers offering service services product products platform platforms tool tools software app agency startup team teams people client clients customer customers user users industry market markets ' +
   'help helps helping make makes making give gives deliver delivers delivering create creates creating build builds need needs world today future goal goals success experience experiences way ways things work works working everyone everybody anyone worldwide global ai').split(' '));
+
+// In the line and in "how" the name of the trade is not a difference. In "what will change" the same words can carry the answer.
+const TRADE = new Set(('startups agencies apps seo ppc smm email social media website websites web site sites mobile online digital internet marketing sales design development consulting technology technologies tech technical data analytics insights automation creativity creative ideas idea ' +
+  'partner partners partnership transformation growth grow grows growing drive drives driving succeed successful achieve turn turns turning combine combines assistant save saves saving manage manages managing care cares about like love family hard details ' +
+  'experienced years year small medium big large size any kind range wide variety price prices delivery results result value values support approach use uses using easiest fastest cheapest different because them him her').split(' '));
 
 const esc = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/[- ]/g, '[-\\s]');
 const emptyRe = () => new RegExp(`(?<![\\p{L}\\p{N}]|\\bon )(?:${[...EMPTY].sort((a, b) => b.length - a.length).map(esc).join('|')})(?![\\p{L}\\p{N}])`, 'giu');
@@ -40,10 +46,13 @@ export function split(text: string): Piece[] {
 const words = (s: string): string[] => s.toLowerCase().match(/[\p{L}\p{N}€$%][\p{L}\p{N}'’€$%-]*/gu) ?? [];
 
 /** Words that still say something after the empty ones are gone. */
-export const solid = (text: string) => words(split(text).filter((p) => !p.empty).map((p) => p.text).join(' ')).filter((w) => !PLAIN.has(w));
+export const solid = (text: string, plain: (w: string) => boolean = (w) => PLAIN.has(w)) => words(split(text).filter((p) => !p.empty).map((p) => p.text).join(' ')).filter((w) => !plain(w));
+const own = (text: string) => solid(text, (w) => PLAIN.has(w) || TRADE.has(w));
 
+// "We help shops grow repeat orders by 20%" is a promise to a customer, not a goal of the company.
+const FOR_THEM = /\b(help|helps|helping|your|their|yours)\b/i;
 const GOAL = /\b(double|triple|grow|increase|reach|hit|achieve|become|be)\b[^.]*(\brevenue\b|\bsales\b|\bprofit\b|\bmarket share\b|\bnumber (one|1)\b|\b#1\b|\bleader\b|\d+\s?%|[$€£]\s?\d|\bby 20\d\d\b)/i;
-const NOBODY = /^\W*(nobody|no one|no-one|none|nothing|everyone|everybody|anyone|n\/?a|we (serve|work with|are for) (everyone|everybody|anyone|all)|i do not know|not sure|idk)\b/i;
+const NOBODY = /^\W*(nobody|no one|no-one|none|nothing|everyone|everybody|anyone|n\/?a|we (serve|work with|are for) (everyone|everybody|anyone|all)|i do not know|i don['’]t know|(i am |i['’]m )?not sure|no idea|idk)\b/i;
 const MAKEUP = /\b(website|site|landing|logo|slogan|tagline|rebrand\w*|branding|messag\w*|campaign\w*|ads?|advertis\w*|posts?|posting|content|social media|deck|presentation)\b/i;
 
 export type State = 'empty' | 'no' | 'yes';
@@ -54,11 +63,11 @@ const wait: Verdict = { state: 'empty', say: '' };
 export function checkLine(text: string): Verdict {
   if (!text.trim()) return wait;
   const gone = split(text).filter((p) => p.empty).length;
-  if (GOAL.test(text)) return { state: 'no', say: 'This is a goal. It says what you want to get. It does not say what a customer gets from you and nobody else.' };
-  const left = solid(text).length;
-  if (left < 3) return { state: 'no', say: gone ? 'Now put your competitor’s name in front of what is left. It is still true.' : 'No big words, but any competitor can sign it too. What do people get only from you?' };
+  if (GOAL.test(text) && !FOR_THEM.test(text)) return { state: 'no', say: 'This is a goal. It says what you want to get. It does not say what a customer gets from you and nobody else.' };
+  const left = own(text).length;
+  if (left < 3) return { state: 'no', say: gone ? 'Now put your competitor’s name in front of what is left. It is still true.' : 'No big words, but this is what you do, and other companies do it too. What do people get only from you?' };
   if (gone > 2) return { state: 'yes', say: 'There is a thought under the big words. Keep the thought.' };
-  return { state: 'yes', say: gone ? 'It still says something without them. So let them go.' : 'Nothing to cross out. Good start, now the hard part.' };
+  return { state: 'yes', say: gone ? 'It still says something without them. So let them go.' : 'Nothing to cross out. Now say it with your competitor’s name in front. I can not check that, and you can.' };
 }
 
 export type Choice = '' | 'yes' | 'no';
@@ -71,8 +80,8 @@ export function checkOpposite(choice: Choice): Verdict {
 
 export function checkHow(text: string): Verdict {
   if (!text.trim()) return wait;
-  const left = solid(text).length;
-  if (left < 4) return { state: 'no', say: split(text).some((p) => p.empty) ? 'This is still a hope with an adjective. Which thing do you do, with your hands?' : 'Too short to check. Name the thing you do that others do not.' };
+  const left = own(text).length;
+  if (left < 3) return { state: 'no', say: split(text).some((p) => p.empty) ? 'This is still a hope with an adjective. Which thing do you do, with your hands?' : 'Too short to check. Name the thing you do that others do not.' };
   return /\d/.test(text)
     ? { state: 'yes', say: 'There is a number, so anybody can come and check it. Good.' }
     : { state: 'yes', say: 'Somebody could copy this from your answer and do it. That is what “how” means.' };
@@ -81,15 +90,25 @@ export function checkHow(text: string): Verdict {
 export function checkChange(text: string): Verdict {
   if (!text.trim()) return wait;
   if (NOBODY.test(text)) return { state: 'no', say: 'Then the strategy is a paragraph in a file. The business stays the same.' };
-  if (MAKEUP.test(text) && solid(text.replace(new RegExp(MAKEUP.source, 'gi'), '')).length < 5) return { state: 'no', say: 'New words about the same business. What will the business itself do differently?' };
-  if (solid(text).length < 3) return { state: 'no', say: 'A stranger would not see that. What can they point at?' };
+  if (MAKEUP.test(text) && solid(text.replace(new RegExp(MAKEUP.source, 'gi'), '')).length < 4) return { state: 'no', say: 'New words about the same business. What will the business itself do differently?' };
+  // "no office any more" is short and visible, "higher revenue" is short and is not
+  const stops = /\b(no|not|never|stop|stops|close|closes|without)\b/i.test(text) && !/\bchang/i.test(text);
+  if (solid(text).length < (stops ? 1 : 3)) return { state: 'no', say: 'A stranger would not see that. What can they point at?' };
   return { state: 'yes', say: 'A stranger can see it from the street. Good.' };
 }
+
+// Here "agencies" is a good answer, so only the words that name nobody are left out.
+const WHO = new Set(('a an the and or but of for to in on at by with from as is are be it that those these who which we us our you your they their i my so not no do does will all every any ' +
+  'people person company companies business businesses customer customers client clients user users buyer buyers competitor competitors other others some someone somebody many few most bad wrong want need').split(' '));
+const INSULT = /\b(not|never|cannot|don['’]t|can['’]t)\s+(understand|get it|appreciate|value|care)\b|\b(stupid|idiots?|cheapskates?)\b/i;
+const NO_MONEY = /\b(without|no|not have|not enough|don['’]t have)\s+(any\s+|the\s+|enough\s+)?(money|budget)\b|\b(cannot|can not|can['’]t)\s+(afford|pay)\b/i;
 
 export function checkLoss(text: string): Verdict {
   if (!text.trim()) return wait;
   if (NOBODY.test(text)) return { state: 'no', say: 'If nobody leaves, you did not choose anything yet. Who is too expensive, too slow or too different for you?' };
-  if (solid(text).length < 2) return { state: 'no', say: 'Be more exact. What does this person want that you will refuse?' };
+  if (INSULT.test(text)) return { state: 'no', say: 'This is a person you are angry at. Who is smart, has the money and still goes to somebody else?' };
+  if (NO_MONEY.test(text)) return { state: 'no', say: 'They would not buy from anybody, so you give up nothing. Who has the money and still goes to somebody else?' };
+  if (words(text).every((w) => WHO.has(w))) return { state: 'no', say: 'Be more exact. What does this person want that you will refuse?' };
   return { state: 'yes', say: 'It hurts a little. It should.' };
 }
 

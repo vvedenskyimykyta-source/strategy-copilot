@@ -47,7 +47,7 @@ export function App() {
   const [a, setA] = useState<Answers>({ ...NONE, line: USUAL.line });
   const v = check(a);
   const pieces = split(a.line);
-  const out = pieces.filter((p) => p.empty).length;
+  const out = pieces.filter((p) => p.empty).reduce((n, p) => n + p.text.split(/\s+/).length, 0);
   const hold = v.filter((x) => x.state === 'yes').length;
   const answered = v.filter((x) => x.state !== 'empty').length;
 
