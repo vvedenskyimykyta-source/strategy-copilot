@@ -81,7 +81,7 @@ Apply JTBD forces (`interviews.md`): push of the current situation, pull of the 
 | **Local / offline** | Google Maps reviews, local forums, delivery platforms, social |
 
 ## 8. When tools are blocked
-Some sites refuse fetching (app stores, Amazon, LinkedIn). Then: use search-result snippets; try alternative mirrors of public data (review aggregators, press coverage); use a browser tool if available; or ask the user for screenshots/exports. Never fabricate what you could not read - mark the gap.
+Some sites refuse fetching (app stores, Amazon, LinkedIn). Then: use the search results and tag them [search result only]; try alternative mirrors of public data (review aggregators, press coverage); use a browser tool if available; or ask the user for screenshots/exports. Never fabricate what you could not read - mark the gap.
 
 ## 9. Synthesis
 Fill `templates/research-brief.md`:
