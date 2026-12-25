@@ -96,7 +96,8 @@ Gates exist because the most common failure is jumping to a clever slogan before
 
 - Tag claims in research and audit: **[verified]** (you opened the page and saw it there, with the link), **[search result only]** (you saw it in the search results and did not open the page), **[inferred]** (your reasoning from evidence), **[assumption]** (needs validation). Never present an assumption as a finding.
 - **An assumption stays an assumption on the one-pager.** What the company has, records or can do is an assumption too, until the user says it. If the page needs a fact you did not verify, write "we believe" or "to check", and put it in the appendix with a test. Before you send, read every sentence of the page and ask "how do I know this?".
-- "The only" is a claim about the whole market. Next to it, in the appendix, name the closest alternatives you checked and why they are not the same. If your own table has one that is, the claim is dead.
+- "The only" is a claim about the whole market. Next to it, in the appendix, name the closest alternatives you checked and why they are not the same. If your own table has one that is, the claim is dead. Open the page of the closest one. If it does not open, do not write what they do or do not do.
+- "Every", "all", "nobody", "most" and "biggest" are numbers without a number. Count instead: "4 of the 6 schools whose pages I opened".
 - Do not invent numbers, quotes, customer opinions or market sizes. If data is missing, say so and turn it into a validation task.
 - Keep a source list; put it at the end of the research brief.
 - Paraphrase sources; do not paste long passages.
