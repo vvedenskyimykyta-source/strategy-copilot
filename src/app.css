@@ -10,7 +10,7 @@ textarea::placeholder { color: #6a7296; }
 .btn.ghost { background: #ffffff1c; color: #fff; }
 .btn.ghost[aria-pressed=true] { background: #fff; color: var(--ink); }
 
-.cut { padding: 3.5rem 0 5rem; }
+.cut { padding: 3.5rem 0 5rem; margin-top: -1px; }
 .line { font-weight: 800; font-size: clamp(2rem, 5.4vw, 5rem); line-height: 1.08; letter-spacing: -.045em; overflow-wrap: anywhere; text-wrap: balance; }
 .line s { color: #ffffff70; text-decoration: none; background: linear-gradient(var(--yellow), var(--yellow)) 0 58% / 100% .13em no-repeat; -webkit-box-decoration-break: clone; box-decoration-break: clone; animation: strike .45s ease-out; }
 @keyframes strike { from { background-size: 0 .13em; color: #fff; } }
