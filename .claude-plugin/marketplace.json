@@ -1,0 +1,12 @@
+{
+  "name": "nick-vvedenskyi",
+  "description": "Marketing tools by Nick Vvedenskyi",
+  "owner": { "name": "Nick Vvedenskyi" },
+  "plugins": [
+    {
+      "name": "strategy-copilot",
+      "source": "./plugin",
+      "description": "A strategy partner that argues with you. Researches the market, tests your idea and ends with 1 page you can use on Monday."
+    }
+  ]
+}
