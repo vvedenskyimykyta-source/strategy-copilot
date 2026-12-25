@@ -204,6 +204,7 @@ export function App() {
             </div>
           </div>
           <p className="first">Then write to it as to a person. <q>We make a payroll app for restaurants, 30 paying customers, stuck since spring. Look at our strategy.</q></p>
+          <p className="note">Treat the first answer as a draft. It marks what it read on a page and what it guessed. Open the links before you bet money on it.</p>
         </div>
       </section>
 

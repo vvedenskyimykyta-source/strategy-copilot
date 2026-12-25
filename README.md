@@ -25,6 +25,8 @@ Then write to it as to a person.
 
 > I want to open a language school for people who already failed 2 courses. Help me with the strategy, a quick version first.
 
+Treat the first answer as a draft. It marks what it read on a page and what it guessed. Open the links before you bet money on it.
+
 ## What happens
 
 | | You did not launch yet | You already have customers |

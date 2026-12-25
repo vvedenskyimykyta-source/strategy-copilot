@@ -15,6 +15,8 @@ Rules: about one page (≈350-550 words for the main body). Prose for Background
 
 ## Our strategy in one sentence
 **[We are the only ___ that ___ for ___.]**
+*Closest we found: [name, link]. The difference: [in a few words]. [Checked in n searches, not proven.]*
+(If the closest one does the same thing, the sentence is wrong. Change it.)
 
 ## What we give up
 [1-3 sentences: the explicit sacrifice and who we are happy to lose. This is what makes it a choice.]
