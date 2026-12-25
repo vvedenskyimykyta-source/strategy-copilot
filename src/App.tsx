@@ -189,11 +189,12 @@ export function App() {
             <div className="card">
               <h3>In the Claude app</h3>
               <ol className="steps">
-                <li>Download the file. Do not unpack it.</li>
                 <li>In Settings, Capabilities, turn on code execution and file creation.</li>
-                <li>Open Plugins in the sidebar, press Add, then Upload plugin. In the older menu it is Customize, Skills, Upload a skill.</li>
+                <li>Open Plugins in the sidebar, press Add, then Add marketplace. In the older menu it is Customize, Plugins.</li>
+                <li>Paste <b>vvedenskyimykyta-source/strategy-copilot</b> and add the plugin. New versions come from there too.</li>
               </ol>
-              {PREVIEW ? <p className="note">The file is on the live page.</p> : <a className="btn" href="./strategy-copilot.zip" download>Download the skill</a>}
+              <Copy text="vvedenskyimykyta-source/strategy-copilot" label="Copy the name" />
+              {!PREVIEW && <p className="note">Or <a href="./strategy-copilot.zip" download>download the file</a>, do not unpack it, and choose Upload plugin in the same menu.</p>}
             </div>
             <div className="card">
               <h3>In Claude Code</h3>
