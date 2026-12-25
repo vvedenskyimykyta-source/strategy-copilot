@@ -10,7 +10,7 @@ Ask an AI chat for a strategy and it agrees with everything you say, then gives 
 
 ## Install
 
-**Claude app.** In Settings, Capabilities, turn on code execution and file creation. Then open Plugins in the sidebar, press Add and Add marketplace, paste `vvedenskyimykyta-source/strategy-copilot` and add the plugin. In the older menu it is Customize, Plugins. Or [download the file](https://strategy.nickvvedenskyi.com/strategy-copilot.zip), do not unpack it, and choose Upload plugin there.
+**Claude app.** In Settings, Capabilities, turn on code execution and file creation. Then open Plugins in the sidebar, press Add and Add marketplace, paste `vvedenskyimykyta-source/strategy-copilot` and add the plugin. In the older menu it is Customize, Plugins. Or [download the file](https://strategy.nickvvedenskyi.com/strategy-copilot.zip) and upload it as a skill. Do not unpack it.
 
 **Claude Code.**
 

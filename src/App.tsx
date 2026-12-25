@@ -194,7 +194,7 @@ export function App() {
                 <li>Paste <b>vvedenskyimykyta-source/strategy-copilot</b> and add the plugin. New versions come from there too.</li>
               </ol>
               <Copy text="vvedenskyimykyta-source/strategy-copilot" label="Copy the name" />
-              {!PREVIEW && <p className="note">Or <a href="./strategy-copilot.zip" download>download the file</a>, do not unpack it, and choose Upload plugin in the same menu.</p>}
+              {!PREVIEW && <p className="note">Or <a href="./strategy-copilot.zip" download>download the file</a> and upload it as a skill. Do not unpack it.</p>}
             </div>
             <div className="card">
               <h3>In Claude Code</h3>
