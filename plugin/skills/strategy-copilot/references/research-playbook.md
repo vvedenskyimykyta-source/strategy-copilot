@@ -85,7 +85,7 @@ Some sites refuse fetching (app stores, Amazon, LinkedIn). Then: use search-resu
 
 ## 9. Synthesis
 Fill `templates/research-brief.md`:
-- 5-8 key findings, each tagged [verified]/[inferred]/[assumption]
+- 5-8 key findings, each tagged [verified]/[search result only]/[inferred]/[assumption]
 - The cluster in one sentence ("Everyone here promises…")
 - The most-used alternative and the true competitor
 - Top unmet wants

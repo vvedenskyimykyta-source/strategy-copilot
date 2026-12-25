@@ -6,7 +6,7 @@
 Branch: Launch | Reposition · Depth: Quick | Full · Categories examined: … · Geography: … · What we did: [n competitors, n review sources, n searches]
 
 ## 2. Key findings (5-8)
-1. [Finding] - [verified]/[inferred]/[assumption] - [source]
+1. [Finding] - [verified]/[search result only]/[inferred]/[assumption] - [source]
 2. …
 
 ## 3. The cluster

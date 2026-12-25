@@ -10,7 +10,7 @@ Run on every candidate strategy and on the user's current strategy in audits. Re
 | 2 | **Opposites game** (Smith) | Write the opposite strategy. Would a sane competitor choose it? Who would *reject* your strategy? | The opposite is absurd ("we offer bad service") or nobody is repelled → not a choice. |
 | 3 | **How cascade** (Smith) | Ask "how?" repeatedly (like 5 whys) until you hit a concrete mechanism. | Answers stay aspirational after 3-4 levels. |
 | 4 | **Forced change test** (Smith) | List what an outsider would see the business do differently in 6-12 months. | Nothing visible changes, or "we already do this". |
-| 5 | **Sacrifice test** | Name what is given up and which customers are lost. | No sacrifice named. |
+| 5 | **Sacrifice test** | Name what is given up and which customers are lost. They must be people who buy today or would come without this choice. | No sacrifice named, or you give up somebody you never had. |
 
 ## Value tests
 
